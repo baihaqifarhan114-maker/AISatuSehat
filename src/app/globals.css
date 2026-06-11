@@ -1,0 +1,170 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(0.985 0.002 247.839);
+  --foreground: oklch(0.145 0.015 247.839);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0.015 247.839);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0.015 247.839);
+  --primary: oklch(0.52 0.105 192);
+  --primary-foreground: oklch(0.985 0.002 247.839);
+  --secondary: oklch(0.94 0.01 247.839);
+  --secondary-foreground: oklch(0.345 0.015 247.839);
+  --muted: oklch(0.94 0.01 247.839);
+  --muted-foreground: oklch(0.55 0.015 247.839);
+  --accent: oklch(0.94 0.01 247.839);
+  --accent-foreground: oklch(0.345 0.015 247.839);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0.002 247.839);
+  --border: oklch(0.87 0.01 247.839);
+  --input: oklch(0.87 0.01 247.839);
+  --ring: oklch(0.52 0.105 192);
+  --chart-1: oklch(0.52 0.105 192);
+  --chart-2: oklch(0.6 0.118 184);
+  --chart-3: oklch(0.55 0.14 150);
+  --chart-4: oklch(0.65 0.15 160);
+  --chart-5: oklch(0.7 0.1 200);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* ── Custom medical-theme colors ─────────── */
+:root {
+  --teal-50: #edfafa;
+  --teal-100: #d5f5f6;
+  --teal-200: #aee8ea;
+  --teal-300: #72d4d8;
+  --teal-400: #38b2ac;
+  --teal-500: #1a9b97;
+  --teal-600: #14807c;
+  --teal-700: #146665;
+  --teal-800: #155252;
+  --teal-900: #164544;
+
+  --medical-primary: #0d9488;
+  --medical-primary-light: #5eead4;
+  --medical-primary-dark: #0f766e;
+  --medical-bg: #f0fdfa;
+  --medical-safe: #16a34a;
+  --medical-warn: #f59e0b;
+  --medical-danger: #dc2626;
+}
+
+@theme inline {
+  --color-teal-50: var(--teal-50);
+  --color-teal-100: var(--teal-100);
+  --color-teal-200: var(--teal-200);
+  --color-teal-300: var(--teal-300);
+  --color-teal-400: var(--teal-400);
+  --color-teal-500: var(--teal-500);
+  --color-teal-600: var(--teal-600);
+  --color-teal-700: var(--teal-700);
+  --color-teal-800: var(--teal-800);
+  --color-teal-900: var(--teal-900);
+  --color-medical-primary: var(--medical-primary);
+  --color-medical-primary-light: var(--medical-primary-light);
+  --color-medical-primary-dark: var(--medical-primary-dark);
+  --color-medical-bg: var(--medical-bg);
+  --color-medical-safe: var(--medical-safe);
+  --color-medical-warn: var(--medical-warn);
+  --color-medical-danger: var(--medical-danger);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans, "Inter", ui-sans-serif, system-ui, sans-serif);
+}
+
+/* ── Scrollbar styling ─────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--teal-300);
+  border-radius: 999px;
+}
+
+/* ── Mic wave animation ─────────── */
+@keyframes mic-wave {
+  0%, 100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(1); }
+}
+.animate-mic-wave {
+  animation: mic-wave 0.8s ease-in-out infinite;
+}
+.animate-mic-wave-delay-1 {
+  animation: mic-wave 0.8s ease-in-out 0.15s infinite;
+}
+.animate-mic-wave-delay-2 {
+  animation: mic-wave 0.8s ease-in-out 0.3s infinite;
+}
+.animate-mic-wave-delay-3 {
+  animation: mic-wave 0.8s ease-in-out 0.45s infinite;
+}
+
+/* ── Pulse ring for recording ─────────── */
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.animate-pulse-ring {
+  animation: pulse-ring 1.5s ease-out infinite;
+}
+
+/* ── Slide-up animation ─────────── */
+@keyframes slide-up {
+  0% { transform: translateY(8px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.animate-slide-up {
+  animation: slide-up 0.35s ease-out forwards;
+}
+
+/* ── Smooth glow ─────────── */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.15); }
+  50% { box-shadow: 0 0 16px 4px rgba(13, 148, 136, 0.25); }
+}
+.animate-glow {
+  animation: glow-pulse 2.5s ease-in-out infinite;
+}
